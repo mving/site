@@ -1,20 +1,12 @@
-/* ==========================================================================
-   MÓDULO: HORARIOS Y FRECUENCIAS
-   Simulación y visualización del cronograma de salidas de la Línea 9
-   ========================================================================== */
+// Lógica de horarios y frecuencias
 
-/**
- * Inicializa la interactividad de la pestaña de horarios y frecuencias.
- */
 function initHorariosTab() {
   simulateLiveServiceStatus();
-  // Actualiza estados dinámicamente según el intervalo definido
+  // Actualiza estados dinámicamente según el intervalo
   setInterval(simulateLiveServiceStatus, HORARIOS_CONSTANTS.UPDATE_INTERVAL);
 }
 
-/**
- * Simula fluctuaciones realistas en el estado del tráfico y demoras en tiempo real.
- */
+// Simula el estado del servicio en tiempo real (A tiempo, Demora, etc.)
 function simulateLiveServiceStatus() {
   const rows = document.querySelectorAll("#l9-schedules-table tbody tr");
   if (rows.length === 0) return;
@@ -23,7 +15,6 @@ function simulateLiveServiceStatus() {
     const statusCell = row.querySelector("td:last-child");
     if (!statusCell) return;
 
-    // Genera un estado aleatorio realista usando probabilidades constantes
     const rand = Math.random();
     
     if (rand < HORARIOS_CONSTANTS.PROB_A_TIEMPO) {

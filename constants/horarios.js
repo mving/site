@@ -1,7 +1,4 @@
-/* ==========================================================================
-   CONSTANTES: HORARIOS Y FRECUENCIAS
-   Parámetros del temporizador y plantillas de simulación de demoras en vivo
-   ========================================================================== */
+// Constantes de horarios y frecuencias
 
 const HORARIOS_CONSTANTS = {
   UPDATE_INTERVAL: 15000,

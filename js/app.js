@@ -1,22 +1,16 @@
-/* ==========================================================================
-   GESTOR GLOBAL DE COMPORTAMIENTO Y ORQUESTADOR DE PORTAL
-   Controla la navegación entre pestañas y coordina los inicializadores locales
-   ========================================================================== */
+// Lógica global del portal
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Inicialización de componentes estructurales globales
   initMobileMenu();
 
-  // Orquestación e inicio de los módulos específicos de cada pestaña
+  // Inicializa la lógica específica de cada página si está presente
   if (typeof initInicioTab === "function") initInicioTab();
   if (typeof initInteractiveStops === "function") initInteractiveStops();
   if (typeof initHorariosTab === "function") initHorariosTab();
   if (typeof initAccesibilidadTab === "function") initAccesibilidadTab();
 });
 
-/* ==========================================================================
-   COMPORTAMIENTO DE MENÚ MÓVIL HANGAR
-   ========================================================================== */
+// Control del menú móvil (hamburguesa)
 function initMobileMenu() {
   const toggleBtn = document.querySelector(".mobile-nav-toggle");
   const mobileMenu = document.querySelector(".mobile-menu");

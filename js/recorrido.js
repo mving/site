@@ -1,11 +1,5 @@
-/* ==========================================================================
-   MÓDULO: RECORRIDO E INTERACTIVIDAD DE PARADAS
-   Control del listado de paradas y trazado esquemático SVG interactivo
-   ========================================================================== */
+// Lógica de recorrido y paradas interactivas
 
-/**
- * Inicializa el comportamiento interactivo del mapa y la lista de paradas.
- */
 function initInteractiveStops() {
   const stopButtons = document.querySelectorAll(".l9-timeline-stop-btn");
   const mapNodes = document.querySelectorAll(".map-node");
@@ -18,7 +12,7 @@ function initInteractiveStops() {
     const data = STOPS_DATA[stopKey];
     if (!data) return;
 
-    // Captura de elementos DOM del panel lateral
+    // Elementos del panel de detalles
     const dBadge = document.querySelector(".l9-details-badge");
     const dTitle = document.querySelector(".l9-details-title");
     const dDesc = document.querySelector(".l9-details-desc");
@@ -29,14 +23,14 @@ function initInteractiveStops() {
 
     if (!dTitle) return;
 
-    // Transición suave de fundido antes de inyectar contenidos
+    // Efecto visual al actualizar
     const contentBody = document.querySelector(".l9-details-card");
     contentBody.style.opacity = "0.2";
     contentBody.style.transform = "scale(0.99)";
     contentBody.style.transition = "all 0.15s ease";
 
     setTimeout(() => {
-      // Inyección de textos e información descriptiva
+      // Inyectar datos de la parada
       dBadge.textContent = `PARADA ESTACIÓN #${data.number}`;
       dTitle.textContent = data.name;
       dDesc.textContent = data.description;
@@ -44,7 +38,7 @@ function initInteractiveStops() {
       dPoints.textContent = data.pointsOfInterest;
       dAccess.textContent = data.accessibility;
 
-      // Inyección de badges de conexión de transporte
+      // Inyectar conexiones de transporte
       dConnections.innerHTML = "";
       data.connections.forEach(conn => {
         const pill = document.createElement("div");
@@ -54,12 +48,11 @@ function initInteractiveStops() {
         dConnections.appendChild(pill);
       });
 
-      // Restauración de opacidad
       contentBody.style.opacity = "1";
       contentBody.style.transform = "scale(1)";
     }, 150);
 
-    // Sincronización del estado seleccionado en los botones de la lista lateral
+    // Marcar parada activa en la lista lateral
     stopButtons.forEach(btn => {
       if (btn.getAttribute("data-stop") === stopKey) {
         btn.classList.add("active");
@@ -71,7 +64,7 @@ function initInteractiveStops() {
       }
     });
 
-    // Sincronización del estado activo en los nodos y etiquetas del plano SVG
+    // Marcar parada activa en el mapa
     mapNodes.forEach(node => {
       if (node.getAttribute("data-stop") === stopKey) {
         node.classList.add("active");
@@ -88,7 +81,7 @@ function initInteractiveStops() {
       }
     });
 
-    // Animación de dibujo interactivo de la ruta activa neón en el SVG
+    // Actualizar trazo de ruta si aplica
     if (activeRoutePath) {
       const targetOffset = PATH_OFFSETS[stopKey];
       activeRoutePath.style.transition = "stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
@@ -96,7 +89,7 @@ function initInteractiveStops() {
     }
   };
 
-  // Asigna escuchadores de evento click a la lista lateral de paradas
+  // Eventos para los botones de las paradas
   stopButtons.forEach(button => {
     button.addEventListener("click", () => {
       const stopKey = button.getAttribute("data-stop");
@@ -104,7 +97,7 @@ function initInteractiveStops() {
     });
   });
 
-  // Asigna escuchadores de evento click a los nodos interactivos del mapa SVG
+  // Eventos para los nodos del mapa
   mapNodes.forEach(node => {
     node.addEventListener("click", () => {
       const stopKey = node.getAttribute("data-stop");
@@ -112,16 +105,14 @@ function initInteractiveStops() {
     });
   });
 
-  // Carga la parada por defecto (Constitución) al iniciar el módulo
+  // Constitución activa por defecto
   updateStopDetails("constitucion");
 
-  // Inicializa las pestañas del itinerario de ramales
+  // Inicia lógica de ramales
   initRamalTabs();
 }
 
-/**
- * Controla el intercambio de pestañas para mostrar los recorridos específicos por calle de cada ramal.
- */
+// Intercambio de ramales (A, B y C)
 function initRamalTabs() {
   const ramalButtons = document.querySelectorAll(".ramal-tab-btn");
   const ramalContents = document.querySelectorAll(".ramal-content");
@@ -133,7 +124,6 @@ function initRamalTabs() {
       const targetRamal = button.getAttribute("data-ramal");
       if (!targetRamal) return;
 
-      // Actualizar estado activo en los botones selectores
       ramalButtons.forEach(btn => {
         if (btn.getAttribute("data-ramal") === targetRamal) {
           btn.classList.add("active");
@@ -142,7 +132,6 @@ function initRamalTabs() {
         }
       });
 
-      // Alternar la visibilidad de las descripciones de calles correspondientes
       ramalContents.forEach(content => {
         if (content.id === targetRamal) {
           content.classList.add("active");

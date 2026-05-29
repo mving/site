@@ -1,18 +1,10 @@
-/* ==========================================================================
-   MÓDULO: INICIO / PORTADA
-   Funcionalidades generales de la página de aterrizaje de la Línea 9
-   ========================================================================== */
+// Lógica de la portada de inicio
 
-/**
- * Inicializa los componentes interactivos de la portada de inicio.
- */
 function initInicioTab() {
   updateLocalGreeting();
 }
 
-/**
- * Genera un saludo dinámico según la hora local del dispositivo del pasajero.
- */
+// Saludo dinámico según la hora local del dispositivo
 function updateLocalGreeting() {
   const badgeText = document.querySelector("#cover-badge-box span:last-child");
   if (!badgeText) return;

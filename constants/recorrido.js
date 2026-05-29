@@ -1,11 +1,6 @@
-/* ==========================================================================
-   CONSTANTES: RECORRIDO E INTERACTIVIDAD DE PARADAS
-   Información de estaciones, iconos vectoriales y coordenadas de ruta
-   ========================================================================== */
+// Constantes de recorrido e interactividad de paradas
 
-/**
- * Base de datos informativa de las paradas clave de la Línea 9.
- */
+// Información de paradas clave
 const STOPS_DATA = {
   retiro: {
     number: "01",
@@ -72,7 +67,7 @@ const STOPS_DATA = {
   }
 };
 
-// Iconos SVG para las conexiones de transporte
+// Iconos SVG de transporte
 const ICON_SVGS = {
   "Subte C": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17V7h4a3 3 0 0 1 0 6H7"/></svg>`,
   "Subte A": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17l5-10 5 10M9 13h6"/></svg>`,

@@ -1,7 +1,4 @@
-/* ==========================================================================
-   CONSTANTES: INICIO / PORTADA
-   Textos descriptivos y saludos horarios del portal de la Línea 9
-   ========================================================================== */
+// Constantes de la portada de inicio
 
 const INICIO_CONSTANTS = {
   GREETING_DEFAULT: "Línea de Colectivos 9",
