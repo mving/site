@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Optimización SEO -->
+  <title>Recorrido e Interactivo de Paradas — Línea 9 de Colectivos</title>
+  <meta name="description"
+    content="Consulta el recorrido real geográfico de la Línea 9 de Colectivos (Retiro - Villa Caraza). Paradas interactivas y calles detalladas por ramal (A, B y Expreso C).">
+
+  <!-- Hoja de Estilos Principal -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       CABECERA Y NAVEGACIÓN
+       ========================================================================== -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Identificador de Marca -->
+      <a href="index.html" class="logo" id="header-logo" aria-label="Línea 9 de Colectivos Logo - Ir a Inicio">
+        <div class="logo-icon">
+          <!-- Icono SVG del Colectivo -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <circle cx="7" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="17" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M3 12h18M6 8h4v2H6zm8 0h4v2h-4z" />
+          </svg>
+        </div>
+        <div>
+          <span>Línea 9</span>
+          <div class="logo-sub">GENERAL TOMÁS GUIDO S.A.</div>
+        </div>
+      </a>
+
+      <!-- Menú de Navegación de Escritorio -->
+      <nav class="nav-tabs" aria-label="Navegación Principal" id="desktop-nav">
+        <a href="index.html" class="nav-tab-btn" id="tab-btn-cover">Inicio</a>
+        <a href="recorrido.html" class="nav-tab-btn active" id="tab-btn-recorrido">Recorrido</a>
+        <a href="horarios.html" class="nav-tab-btn" id="tab-btn-horarios">Horarios</a>
+        <a href="accesibilidad.html" class="nav-tab-btn" id="tab-btn-accesibilidad">Accesibilidad</a>
+      </nav>
+
+      <!-- Botón de Menú Móvil -->
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Abrir Menú de Navegación" aria-expanded="false"
+        aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Lateral Móvil -->
+  <div class="mobile-menu" id="mobile-drawer" aria-label="Menú Móvil">
+    <nav class="mobile-nav-tabs" aria-label="Navegación Móvil">
+      <a href="index.html" class="mobile-nav-btn" id="mob-btn-cover">Inicio</a>
+      <a href="recorrido.html" class="mobile-nav-btn active" id="mob-btn-recorrido">Recorrido</a>
+      <a href="horarios.html" class="mobile-nav-btn" id="mob-btn-horarios">Horarios</a>
+      <a href="accesibilidad.html" class="mobile-nav-btn" id="mob-btn-accesibilidad">Accesibilidad</a>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       CONTENEDOR DE CONTENIDOS PRINCIPALES
+       ========================================================================== -->
+  <main id="main-content">
+
+    <!-- ==========================================================================
+         PESTAÑA: RECORRIDO (INTERACTIVO STOPS & SVG MAP)
+         ========================================================================== -->
+    <section class="tab-content active" id="recorrido" aria-labelledby="rec-title-heading">
+      <div class="container section-padding">
+        <div class="section-meta-tag">TRAZADO DE LÍNEA</div>
+        <h2 class="section-title" id="rec-title-heading">Recorrido y Paradas Interactivas</h2>
+        <p class="section-desc">
+          Conece las estaciones neurálgicas del trayecto. Selecciona una parada de la lista en el panel izquierdo para
+          ver sus conexiones de transporte, avenidas y su accesibilidad física, sincronizado en tiempo real con el panel de detalles.
+        </p>
+
+        <!-- Riel de paradas y panel lateral -->
+        <div class="l9-interactive-grid" id="l9-interactive-stops-section">
+          <!-- Timeline vertical lateral -->
+          <div class="l9-timeline-card" aria-label="Lista de paradas de la Línea 9">
+            <div class="l9-timeline-title">
+              <span>Paradas</span>
+              <span class="badge badge-primary">7 Estaciones</span>
+            </div>
+
+            <div class="l9-timeline-rail">
+              <!-- Línea estética de conexión -->
+              <div class="l9-timeline-line"></div>
+
+              <!-- Parada 1: Retiro -->
+              <button class="l9-timeline-stop-btn" data-stop="retiro" id="btn-stop-retiro" aria-selected="false"
+                role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Retiro Terminal</span>
+                  <span class="l9-stop-number">Parada #01 — Cabecera CABA</span>
+                </div>
+              </button>
+
+              <!-- Parada 2: Metrobús -->
+              <button class="l9-timeline-stop-btn" data-stop="obelisco" id="btn-stop-obelisco" aria-selected="false"
+                role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Metrobús 9 de Julio</span>
+                  <span class="l9-stop-number">Parada #02 — Centro</span>
+                </div>
+              </button>
+
+              <!-- Parada 3: Constitución (Default) -->
+              <button class="l9-timeline-stop-btn active" data-stop="constitucion" id="btn-stop-constitucion"
+                aria-selected="true" role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Estación Constitución</span>
+                  <span class="l9-stop-number">Parada #03 — Transbordo Tren-Subte</span>
+                </div>
+              </button>
+
+              <!-- Parada 4: Parque Patricios -->
+              <button class="l9-timeline-stop-btn" data-stop="patricios" id="btn-stop-patricios" aria-selected="false"
+                role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Parque Patricios</span>
+                  <span class="l9-stop-number">Parada #04 — Distrito Tecnológico</span>
+                </div>
+              </button>
+
+              <!-- Parada 5: Puente Alsina -->
+              <button class="l9-timeline-stop-btn" data-stop="puentealsina" id="btn-stop-puentealsina"
+                aria-selected="false" role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Puente Alsina</span>
+                  <span class="l9-stop-number">Parada #05 — Cruce Riachuelo</span>
+                </div>
+              </button>
+
+              <!-- Parada 6: Lanús Centro -->
+              <button class="l9-timeline-stop-btn" data-stop="lanus" id="btn-stop-lanus" aria-selected="false"
+                role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Lanús Centro</span>
+                  <span class="l9-stop-number">Parada #06 — Nodo Ferroviario Sur</span>
+                </div>
+              </button>
+
+              <!-- Parada 7: Villa Caraza -->
+              <button class="l9-timeline-stop-btn" data-stop="caraza" id="btn-stop-caraza" aria-selected="false"
+                role="tab">
+                <span class="l9-stop-dot"></span>
+                <div class="l9-stop-info">
+                  <span class="l9-stop-name">Villa Caraza</span>
+                  <span class="l9-stop-number">Parada #07 — Cabecera Lanús</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel de información detallada -->
+          <div class="card l9-details-card" id="l9-stop-details-panel">
+            <div class="l9-details-header">
+              <span class="l9-details-badge">PARADA ESTACIÓN #03</span>
+              <h3 class="l9-details-title">Estación Constitución</h3>
+
+              <div class="l9-details-connections" style="margin-top: 12px;">
+                <!-- Cargado dinámicamente -->
+              </div>
+            </div>
+
+            <p class="l9-details-desc" style="line-height: 1.7; margin-bottom: 24px;">
+              Principal nodo de transbordo en el sur de la Ciudad Autónoma de Buenos Aires. Conecta directamente la
+              terminal ferroviaria del Ferrocarril General Roca con la Línea C del subterráneo y la red de Metrobús.
+            </p>
+
+            <div class="l9-details-body">
+              <div class="l9-detail-block">
+                <span class="l9-detail-label">Cruce Peatonal / Avenidas</span>
+                <span class="l9-detail-value" id="l9-stop-detail-streets">Av. Brasil & Av. Hornos (Plaza
+                  Constitución)</span>
+              </div>
+
+              <div class="l9-detail-block">
+                <span class="l9-detail-label">Puntos de Interés Cercanos</span>
+                <span class="l9-detail-value" id="l9-stop-detail-points">Estación Plaza Constitución, Centro de
+                  Transbordo Constitución, Barrio San Telmo</span>
+              </div>
+
+              <div class="l9-detail-block" style="grid-column: span 2;">
+                <span class="l9-detail-label">Equipamiento de Accesibilidad de la Parada</span>
+                <span class="l9-detail-value" id="l9-stop-detail-accessibility"
+                  style="color: var(--color-primary); font-weight: 500;">
+                  Acceso nivelado con ascensores de alta capacidad, señalización podotáctil desde el andén de trenes,
+                  pantallas LED informativas asistidas acústicamente.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="l9-map-container" id="l9-google-map-wrapper">
+          <h4
+            style="font-size: 1.15rem; margin-bottom: 8px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--color-primary)" stroke-width="2"
+              style="flex-shrink:0;">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Mapa del Recorrido</span>
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--color-muted-foreground); margin-bottom: 18px;">
+            Explora las calles y el trayecto real geográfico de la Línea 9 cruzando desde Retiro hasta Villa Caraza
+            sobre el conurbano y CABA en tiempo real.
+          </p>
+          <div class="l9-google-map-container">
+            <iframe src="https://www.google.com/maps/d/embed?mid=1o6dpus-1xFPboPDp3nfQuR_ollk&ehbc=2E312F"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- Recorridos Detallados por Ramales Oficiales -->
+        <div class="l9-map-container" id="l9-ramales-section" style="margin-top: 32px;">
+          <h4
+            style="font-size: 1.15rem; margin-bottom: 8px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+            <!-- Icono SVG de bifurcación de vías/rutas -->
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--color-primary)" stroke-width="2"
+              style="flex-shrink:0;">
+              <path d="M4 9h16M4 15h16" />
+              <circle cx="8" cy="9" r="1" fill="currentColor" />
+              <circle cx="16" cy="15" r="1" fill="currentColor" />
+            </svg>
+            <span>Itinerarios de Recorrido por Ramal</span>
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--color-muted-foreground); margin-bottom: 20px;">
+            La Línea 9 opera mediante tres ramales específicos con coberturas urbanas diferenciadas. Haz clic en las
+            pestañas para ver las calles de ida y vuelta:
+          </p>
+
+          <!-- Pestañas de Ramales -->
+          <div class="ramales-tabs">
+            <button class="ramal-tab-btn active" data-ramal="ramal-a">Ramal A (por Moreno)</button>
+            <button class="ramal-tab-btn" data-ramal="ramal-b">Ramal B (por C. Castro)</button>
+            <button class="ramal-tab-btn" data-ramal="ramal-c">Ramal C (Servicio Expreso)</button>
+          </div>
+
+          <!-- Contenido Ramal A -->
+          <div class="ramal-content active" id="ramal-a">
+            <div class="grid-2">
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  IDA (Caraza a Retiro):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Mendoza y Marco Avellaneda por Mendoza, Olazábal, Tagle, Chubut, J. M. Moreno, Bernardino
+                  Rivadavia, Emilio Castro, Ucrania, J. M. Moreno, Coronel Osorio, Warnes, Obon, Remedios de Escalada,
+                  cruce <strong>Puente Alsina</strong>, Av. Sáenz, Av. Caseros, Salta, Av. Brasil, Bernardo de Irigoyen,
+                  <strong>Metrobús 9 de Julio</strong>, salida Paraguay, Carlos Pellegrini, Av. Santa Fe, Florida, San
+                  Martín, Zuviría, Av. Ramos Mejía, ingresando a la Terminal de Retiro.
+                </p>
+              </div>
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  REGRESO (Retiro a Caraza):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Terminal Retiro por interna, Antártida Argentina, Ramos Mejía, Metrobús del Bajo, Paraguay,
+                  Alem, Córdoba, <strong>Metrobús 9 de Julio</strong>, Carlos Calvo, Lima, Constitución, Lima este,
+                  Hornos, Finocchietto, Herrera, Ituzaingó, Paracas, 15 de Noviembre, Combate de los Pozos, Caseros,
+                  Raulet, Sáenz, cruce <strong>Puente Alsina</strong>, Remedios de Escalada, Obon, Warnes, Osorio, J. M.
+                  Moreno, Chubut, Tagle, 1° de Mayo, Mendoza hasta Avellaneda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenido Ramal B -->
+          <div class="ramal-content" id="ramal-b">
+            <div class="grid-2">
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  IDA (Caraza a Retiro):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Mendoza y Marco Avellaneda por Mendoza, Olazábal, Boquerón, <strong>Coronel Castro</strong>,
+                  Murguiondo, J. M. Moreno, Osorio, Warnes, Obon, Remedios de Escalada, cruce <strong>Puente
+                    Alsina</strong>, Av. Sáenz, Av. Caseros, Salta, Av. Brasil, Bernardo de Irigoyen, <strong>Metrobús 9
+                    de Julio</strong>, salida Paraguay, Carlos Pellegrini, Av. Santa Fe, Florida, San Martín, Zuviría,
+                  Av. Ramos Mejía, ingresando a la Terminal de Retiro.
+                </p>
+              </div>
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  REGRESO (Retiro a Caraza):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Terminal Retiro por interna, Antártida Argentina, Ramos Mejía, Metrobús del Bajo, Paraguay,
+                  Alem, Córdoba, <strong>Metrobús 9 de Julio</strong>, Carlos Calvo, Lima, Constitución, Lima este,
+                  Hornos, Finocchietto, Herrera, Ituzaingó, Paracas, 15 de Noviembre, Combate de los Pozos, Caseros,
+                  Raulet, Sáenz, cruce <strong>Puente Alsina</strong>, Remedios de Escalada, Obon, Warnes, Osorio, J. M.
+                  Moreno, Murguiondo, <strong>Coronel Castro</strong>, Boquerón, Olazábal, Tagle, 1° de Mayo, Mendoza
+                  hasta Avellaneda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenido Ramal C -->
+          <div class="ramal-content" id="ramal-c">
+            <div class="grid-2" style="margin-bottom: 16px;">
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  IDA (Rápido por Autopista):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Mendoza y Avellaneda, Olazábal, Tagle, Chubut, J. M. Moreno, Rivadavia, Emilio Castro, Ucrania,
+                  J. M. Moreno, Coronel Osorio, cruce por <strong>Puente Olímpico</strong>, Av. 27 de Febrero, Escalada,
+                  Autopista Dellepiane, ingreso a <strong>Metrobús Autopista 25 de Mayo</strong>, bajada en
+                  Constitución, Lima este, Brasil, Bernardo de Irigoyen, Metrobús 9 de Julio, salida Paraguay, Carlos
+                  Pellegrini, Santa Fe, Florida, San Martín, Zuviría, Ramos Mejía, Retiro.
+                </p>
+              </div>
+              <div class="card"
+                style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04);">
+                <strong
+                  style="color: var(--color-primary); display: block; margin-bottom: 8px; font-size: 0.9rem;">Sentido de
+                  REGRESO (Rápido por Autopista):</strong>
+                <p style="font-size: 0.82rem; color: var(--color-muted-foreground); margin: 0; line-height: 1.6;">
+                  Desde Terminal Retiro por interna, Antártida Argentina, Ramos Mejía, Metrobús del Bajo, Leandro N.
+                  Alem, Córdoba, Metrobús 9 de Julio, Carlos Calvo, ingreso a <strong>Autopista 25 de Mayo (Metrobús
+                    AU)</strong>, egreso en Peaje Dellepiane, Autopista Dellepiane, salida Escalada, Av. Escalada, 27 de
+                  Febrero, rotonda Cámpora, 27 de Febrero, cruce por <strong>Puente Olímpico</strong>, Osorio, J. M.
+                  Moreno, Chubut, Tagle, 1° de Mayo, Mendoza.
+                </p>
+              </div>
+            </div>
+            <div class="badge badge-warning"
+              style="display: inline-flex; text-transform: none; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; border-color: rgba(255,214,10,0.25);">
+              <span style="color: var(--color-warning); font-weight: 700;">⚠ ATENCIÓN:</span> El Servicio Expreso (Ramal
+              C) no se presta los Domingos ni Feriados, y tiene paradas limitadas entre Metrobús 9 de Julio y Villa
+              Caraza para garantizar tiempos reducidos de viaje.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       PIE DE PÁGINA (FOOTER)
+       ========================================================================== -->
+  <footer class="footer" id="footer-section">
+    <div class="container footer-container">
+      <div class="footer-text" id="footer-copy-text">
+        <span>© 2026 Línea 9 de Colectivos. Todos los derechos reservados.</span>
+        <br>
+        <span style="font-size: 0.75rem; color: var(--color-muted-foreground)">Portal de información al pasajero.</span>
+      </div>
+      <div class="footer-links" id="footer-links-container">
+        <a href="https://github.com/mving/site" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Constantes Globales del Portal -->
+  <script src="constants/recorrido.js"></script>
+
+  <!-- Lógica Interactiva del Portal -->
+  <script src="js/recorrido.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

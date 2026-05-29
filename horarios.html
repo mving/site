@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Optimización SEO -->
+  <title>Horarios, Frecuencias y Cronograma — Línea 9 de Colectivos</title>
+  <meta name="description"
+    content="Horarios oficiales y frecuencias estimadas de la Línea 9 de Colectivos. Conoce el tiempo de espera promedio y demoras simuladas en tiempo real.">
+
+  <!-- Hoja de Estilos Principal -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       CABECERA Y NAVEGACIÓN
+       ========================================================================== -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Identificador de Marca -->
+      <a href="index.html" class="logo" id="header-logo" aria-label="Línea 9 de Colectivos Logo - Ir a Inicio">
+        <div class="logo-icon">
+          <!-- Icono SVG del Colectivo -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <circle cx="7" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="17" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M3 12h18M6 8h4v2H6zm8 0h4v2h-4z" />
+          </svg>
+        </div>
+        <div>
+          <span>Línea 9</span>
+          <div class="logo-sub">GENERAL TOMÁS GUIDO S.A.</div>
+        </div>
+      </a>
+
+      <!-- Menú de Navegación de Escritorio -->
+      <nav class="nav-tabs" aria-label="Navegación Principal" id="desktop-nav">
+        <a href="index.html" class="nav-tab-btn" id="tab-btn-cover">Inicio</a>
+        <a href="recorrido.html" class="nav-tab-btn" id="tab-btn-recorrido">Recorrido</a>
+        <a href="horarios.html" class="nav-tab-btn active" id="tab-btn-horarios">Horarios</a>
+        <a href="accesibilidad.html" class="nav-tab-btn" id="tab-btn-accesibilidad">Accesibilidad</a>
+      </nav>
+
+      <!-- Botón de Menú Móvil -->
+      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Abrir Menú de Navegación" aria-expanded="false"
+        aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Lateral Móvil -->
+  <div class="mobile-menu" id="mobile-drawer" aria-label="Menú Móvil">
+    <nav class="mobile-nav-tabs" aria-label="Navegación Móvil">
+      <a href="index.html" class="mobile-nav-btn" id="mob-btn-cover">Inicio</a>
+      <a href="recorrido.html" class="mobile-nav-btn" id="mob-btn-recorrido">Recorrido</a>
+      <a href="horarios.html" class="mobile-nav-btn active" id="mob-btn-horarios">Horarios</a>
+      <a href="accesibilidad.html" class="mobile-nav-btn" id="mob-btn-accesibilidad">Accesibilidad</a>
+    </nav>
+  </div>
+
+  <!-- ==========================================================================
+       CONTENEDOR DE CONTENIDOS PRINCIPALES
+       ========================================================================== -->
+  <main id="main-content">
+
+    <!-- ==========================================================================
+         PESTAÑA: HORARIOS Y FRECUENCIAS
+         ========================================================================== -->
+    <section class="tab-content active" id="horarios" aria-labelledby="hor-title-heading">
+      <div class="container section-padding">
+        <div class="section-meta-tag">FRECUENCIA DE SERVICIO</div>
+        <h2 class="section-title" id="hor-title-heading">Cronograma del Servicio</h2>
+        <p class="section-desc">
+          La Línea 9 opera de manera ininterrumpida las 24 horas del día, los 365 días del año. Los horarios y
+          frecuencias promedios están optimizados para garantizar un servicio predecible y rápido según la demanda de
+          los pasajeros.
+        </p>
+
+        <!-- Tabla Estilizada de Frecuencias -->
+        <div class="card schedule-table-card" id="l9-schedules-section">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--color-primary)" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <span>Frecuencia y Estado de Servicio por Franjas</span>
+          </h3>
+          <p class="card-desc">
+            Consulta el tiempo de espera estimado promedio en las paradas principales y la dirección de mayor flujo en
+            tiempo real.
+          </p>
+
+          <div class="schedule-table-container">
+            <table class="schedule-table" id="l9-schedules-table">
+              <thead>
+                <tr>
+                  <th scope="col">Franja Horaria</th>
+                  <th scope="col">Rango Horario</th>
+                  <th scope="col">Frecuencia Promedio</th>
+                  <th scope="col">Dirección Principal de Flujo</th>
+                  <th scope="col">Estado de Línea</th>
+                </tr>
+              </thead>
+              <tbody style="font-family: var(--font-mono); font-size: 0.85rem;">
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600; color: var(--color-foreground)">Pico
+                    Mañana</td>
+                  <td class="schedule-time">06:00 - 09:00</td>
+                  <td><span class="schedule-frequency">Cada 4 - 6 min</span></td>
+                  <td>Hacia Terminal Retiro (CABA)</td>
+                  <td><span class="badge badge-success">A Tiempo</span></td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600; color: var(--color-foreground)">Mediodía
+                  </td>
+                  <td class="schedule-time">09:00 - 16:00</td>
+                  <td><span class="schedule-frequency">Cada 8 - 10 min</span></td>
+                  <td>Ambas Direcciones equitativo</td>
+                  <td><span class="badge badge-success">A Tiempo</span></td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600; color: var(--color-foreground)">Pico Tarde
+                  </td>
+                  <td class="schedule-time">16:00 - 20:00</td>
+                  <td><span class="schedule-frequency">Cada 5 - 7 min</span></td>
+                  <td>Hacia Villa Caraza (Lanús)</td>
+                  <td><span class="badge badge-warning">Demora 3 min</span></td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600; color: var(--color-foreground)">Horario
+                    Nocturno</td>
+                  <td class="schedule-time">20:00 - 00:00</td>
+                  <td><span class="schedule-frequency">Cada 12 - 15 min</span></td>
+                  <td>Conectores intermodales</td>
+                  <td><span class="badge badge-success">A Tiempo</span></td>
+                </tr>
+                <tr>
+                  <td style="font-family: var(--font-sans); font-weight: 600; color: var(--color-foreground)">Madrugada
+                  </td>
+                  <td class="schedule-time">00:00 - 06:00</td>
+                  <td><span class="schedule-frequency">Cada 20 - 30 min</span></td>
+                  <td>Servicio Mínimo Continuo</td>
+                  <td><span class="badge badge-success">A Tiempo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tiempos de Viaje Estimados -->
+        <div class="card" style="margin-top: 32px; padding: 28px;">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--color-primary)" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+            <span>Tiempos Estimados de Viaje</span>
+          </h3>
+          <p class="card-desc">
+            Duración estimada del trayecto completo entre cabeceras (Retiro - Villa Caraza) según condiciones normales
+            de tránsito.
+          </p>
+
+          <div class="grid-3" style="text-align: left;">
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0;">
+              <span style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-primary);">RAMAL A
+                (MORENO)</span>
+              <h4 style="font-size: 1.4rem; margin: 8px 0; font-weight: 700;">65 - 75 min</h4>
+              <p style="font-size: 0.8rem; color: var(--color-muted-foreground); margin: 0;">
+                Valle: 65 min | Pico: 75 min
+              </p>
+            </div>
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0;">
+              <span style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-primary);">RAMAL B
+                (CASTRO)</span>
+              <h4 style="font-size: 1.4rem; margin: 8px 0; font-weight: 700;">65 - 75 min</h4>
+              <p style="font-size: 0.8rem; color: var(--color-muted-foreground); margin: 0;">
+                Valle: 65 min | Pico: 75 min
+              </p>
+            </div>
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0; border-color: rgba(0, 212, 255, 0.25);">
+              <span style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-primary);">RAMAL C
+                (EXPRESO)</span>
+              <h4 style="font-size: 1.4rem; margin: 8px 0; font-weight: 700; color: var(--color-primary);">55 - 60 min
+              </h4>
+              <p style="font-size: 0.8rem; color: var(--color-muted-foreground); margin: 0;">
+                Valle: 55 min | Pico: 60 min (Ahorro del 20%)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cronograma y Frecuencias Oficiales Detalladas -->
+        <div class="card" style="margin-top: 32px; padding: 28px;">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--color-primary)" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Frecuencias Oficiales por Servicio</span>
+          </h3>
+          <p class="card-desc">
+            Cronograma completo y frecuencias estimadas según registros de la Secretaría de Transporte y la operadora.
+          </p>
+
+          <div class="grid-3" style="text-align: left; gap: 20px;">
+            <!-- Frecuencias Días Hábiles -->
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0;">
+              <h4
+                style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--color-foreground); display: flex; align-items: center; gap: 8px;">
+                <span class="cover-badge-dot"
+                  style="background-color: var(--color-success); width: 6px; height: 6px; box-shadow: none;"></span>
+                <span>Días Hábiles</span>
+              </h4>
+              <ul
+                style="list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 8px; color: var(--color-muted-foreground);">
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>00:00 a 04:00</span> <strong style="color: var(--color-foreground)">Cada 60 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>04:00 a 05:00</span> <strong style="color: var(--color-foreground)">Cada 16 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>05:00 a 06:00</span> <strong style="color: var(--color-foreground)">Cada 12 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>06:00 a 07:20 (Pico)</span> <strong style="color: var(--color-primary)">Cada 8 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>07:20 a 16:30 (Valle)</span> <strong style="color: var(--color-success)">Cada 6 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>16:30 a 19:00 (Pico)</span> <strong style="color: var(--color-primary)">Cada 8 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>19:00 a 22:00</span> <strong style="color: var(--color-foreground)">Cada 12 min</strong>
+                </li>
+                <li style="display: flex; justify-content: space-between; padding-bottom: 4px;">
+                  <span>22:00 a 00:00</span> <strong style="color: var(--color-foreground)">Cada 15 min</strong>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Frecuencias Sábados -->
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0;">
+              <h4
+                style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--color-foreground); display: flex; align-items: center; gap: 8px;">
+                <span class="cover-badge-dot"
+                  style="background-color: var(--color-warning); width: 6px; height: 6px; box-shadow: none;"></span>
+                <span>Sábados</span>
+              </h4>
+              <ul
+                style="list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 8px; color: var(--color-muted-foreground);">
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>00:00 a 04:00</span> <strong style="color: var(--color-foreground)">Cada 60 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>04:00 a 05:10</span> <strong style="color: var(--color-foreground)">Cada 24 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>05:10 a 09:10</span> <strong style="color: var(--color-foreground)">Cada 15 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>09:10 a 19:00</span> <strong style="color: var(--color-foreground)">Cada 11 min</strong>
+                </li>
+                <li
+                  style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 4px;">
+                  <span>19:00 a 21:00</span> <strong style="color: var(--color-foreground)">Cada 15 min</strong>
+                </li>
+                <li style="display: flex; justify-content: space-between; padding-bottom: 4px;">
+                  <span>21:00 a 00:00</span> <strong style="color: var(--color-foreground)">Cada 20 min</strong>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Domingos y Feriados / Expreso -->
+            <div class="card"
+              style="padding: 20px; background-color: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.04); margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+              <div>
+                <h4
+                  style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--color-foreground); display: flex; align-items: center; gap: 8px;">
+                  <span class="cover-badge-dot"
+                    style="background-color: var(--color-primary); width: 6px; height: 6px; box-shadow: none;"></span>
+                  <span>Domingos y Feriados</span>
+                </h4>
+                <ul
+                  style="list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px; color: var(--color-muted-foreground);">
+                  <li
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 2px;">
+                    <span>00:00 a 04:50</span> <strong style="color: var(--color-foreground)">Cada 50 min</strong>
+                  </li>
+                  <li
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 2px;">
+                    <span>04:50 a 07:00</span> <strong style="color: var(--color-foreground)">Cada 24 min</strong>
+                  </li>
+                  <li
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 2px;">
+                    <span>07:00 a 17:20</span> <strong style="color: var(--color-foreground)">Cada 20 min</strong>
+                  </li>
+                  <li style="display: flex; justify-content: space-between; padding-bottom: 2px;">
+                    <span>17:20 a 21:00</span> <strong style="color: var(--color-foreground)">Cada 16 min</strong>
+                  </li>
+                  <li style="display: flex; justify-content: space-between; padding-bottom: 2px;">
+                    <span>21:00 a 00:00</span> <strong style="color: var(--color-foreground)">Cada 20 min</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+                <h4
+                  style="font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--color-primary); display: flex; align-items: center; gap: 8px;">
+                  <span>Cronograma Servicio Expreso</span>
+                </h4>
+                <ul
+                  style="list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.76rem; display: flex; flex-direction: column; gap: 6px; color: var(--color-muted-foreground);">
+                  <li
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 2px;">
+                    <span>Desde Caraza (Mañana)</span> <strong style="color: var(--color-primary)">06:30 -
+                      08:45</strong>
+                  </li>
+                  <li style="display: flex; justify-content: space-between; padding-bottom: 2px;">
+                    <span>Desde Retiro (Tarde)</span> <strong style="color: var(--color-primary)">16:15 - 17:45</strong>
+                  </li>
+                </ul>
+                <span
+                  style="font-size: 0.7rem; color: var(--color-muted-foreground); display: block; margin-top: 4px;">Frecuencia
+                  constante de 15 min (Lun a Sáb).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       PIE DE PÁGINA (FOOTER)
+       ========================================================================== -->
+  <footer class="footer" id="footer-section">
+    <div class="container footer-container">
+      <div class="footer-text" id="footer-copy-text">
+        <span>© 2026 Línea 9 de Colectivos. Todos los derechos reservados.</span>
+        <br>
+        <span style="font-size: 0.75rem; color: var(--color-muted-foreground)">Portal de información al pasajero.</span>
+      </div>
+      <div class="footer-links" id="footer-links-container">
+        <a href="https://github.com/mving/site" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Constantes Globales del Portal -->
+  <script src="constants/horarios.js"></script>
+
+  <!-- Lógica Interactiva del Portal -->
+  <script src="js/horarios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
